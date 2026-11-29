@@ -1,0 +1,336 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>encodage</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__left">
+    <div class="stackedit__toc">
+      
+<ul>
+<li><a href="#reprã©sentation-binaire-des-caractères">ReprÃ©sentation binaire des caractères</a></li>
+<li><a href="#au-départ-lascii">Au départ l’ASCII</a>
+<ul>
+<li></li>
+</ul>
+</li>
+<li><a href="#par-la-suite-dautres-encodages">Par la suite, d’autres encodages</a>
+<ul>
+<li></li>
+</ul>
+</li>
+<li><a href="#que-fait-un-logiciel-à-louverture-dun-fichier-texte-">Que fait un logiciel à l’ouverture d’un fichier texte ?</a>
+<ul>
+<li></li>
+</ul>
+</li>
+<li><a href="#enfin-une-normalisation-avec-larrivée-de-lutf">Enfin une normalisation avec l’arrivée de l’UTF</a>
+<ul>
+<li></li>
+<li><a href="#utf-8">UTF-8</a></li>
+<li><a href="#lutf-8-lemporte-aujourdhui-très-largement">L’UTF-8 l’emporte aujourd’hui très largement</a></li>
+</ul>
+</li>
+<li><a href="#encodage-avec-python">Encodage avec Python</a>
+<ul>
+<li></li>
+</ul>
+</li>
+<li><a href="#bilan">Bilan</a></li>
+</ul>
+
+    </div>
+  </div>
+  <div class="stackedit__right">
+    <div class="stackedit__html">
+      <h1 id="reprã©sentation-binaire-des-caractères">ReprÃ©sentation binaire des caractères</h1>
+<p>Comme nous l’avons déjà vu, une machine ne comprend que le langage binaire. Ainsi, même les textes, et donc les caractères doivent être représentés par des mots de 0 et de 1. Nous allons voir comment dans ce document !</p>
+<h1 id="au-départ-lascii">Au départ l’ASCII</h1>
+<p>Avant 1960, il existait de nombreux systèmes pour coder les caractères, souvent incompatibles entre eux.</p>
+<p>En <strong>1960</strong>, l’organisation internationale de normalisation (ISO) décide de créer la <strong>norme ASCII</strong> (pour <em>American Standard Code for Information Interchange</em>) pour uniformiser le codage des caractères.</p>
+<p><strong>Fig. 1 - Table ASCII.</strong><br>
+Crédit : <a href="https://commons.wikimedia.org/wiki/File:ASCII-Table-wide.svg">ASCII-Table.svg: ZZT32derivative work: Usha</a>, Public domain, via Wikimedia Commons</p>
+<p>En ASCII, 127 <em>« points de code »</em> (= nombres associés aux caractères) sont disponibles. Les caractères sont donc codés sur <strong>7 bits</strong>.</p>
+<p>Par exemple, le caractère <code>A</code> correspond à la valeur décimale 65 ou à la valeur hexadécimale 41. Ainsi, il est représenté en binaire sur 7 bits par <code>1000001</code>.</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">bin</span><span class="token punctuation">(</span><span class="token number">65</span><span class="token punctuation">)</span>  <span class="token comment"># conversion en binaire</span>
+<span class="token string">'0b1000001'</span>
+</code></pre>
+<p>Python</p>
+<p>La fonction <code>chr</code> renvoie le caractère correspondant à la valeur décimale passée en paramètre :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">chr</span><span class="token punctuation">(</span><span class="token number">78</span><span class="token punctuation">)</span>
+<span class="token string">'N'</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">chr</span><span class="token punctuation">(</span><span class="token number">123</span><span class="token punctuation">)</span>
+<span class="token string">'{'</span>
+</code></pre>
+<p>Python</p>
+<p>Si on dispose de la valeur binaire d’un caractère codé en ASCII, on peut trouver ce caractère facilement en utilisant <code>int</code> puis <code>chr</code> :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">int</span><span class="token punctuation">(</span><span class="token string">'1100101'</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span>  <span class="token comment"># conversion en décimal</span>
+<span class="token number">101</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">chr</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">)</span>
+<span class="token string">'e'</span>
+</code></pre>
+<p>Python</p>
+<p>Ou directement :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">chr</span><span class="token punctuation">(</span><span class="token builtin">int</span><span class="token punctuation">(</span><span class="token string">'1100101'</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token string">'e'</span>
+</code></pre>
+<p>Python</p>
+<h3 id="exercice-1">Exercice 1</h3>
+<p><strong>Question 1</strong> : Utilisez les fonctions <code>int</code>, <code>chr</code> pour déterminer le caractère codé <code>1010101</code> en ASCII.</p>
+<p><strong>Question 2</strong> : En vous aidant de la fonction <code>bin</code> vérifiez la cohérence avec la table ASCII donnée au-dessus. Expliquez.</p>
+<h3 id="exercice-2--décoder-un-message-codé-en-ascii">Exercice 2 : Décoder un message codé en ASCII</h3>
+<p>On dispose d’un message <code>msg</code> écrit en ASCII et on souhaite décoder ce message.</p>
+<p><code>1101100 1100101 1110011 100000 1001110 1010011 1001001 100000 1100011 100111 1100101 1110011 1110100 100000 1101100 1100101 1110011 100000 1101101 1100101 1101001 1101100 1101100 1100101 1110101 1110010 1110011</code></p>
+<p>Comme ce serait long de le faire à la main caractère par caractère, on va écrire un programme qui permet de le faire.</p>
+<p>Mais avant cela, une présentation de la méthode <code>split</code> qui s’applique à une chaîne de caractères et qui sera utile pour la suite.</p>
+<p>La méthode <code>split</code> permet de décomposer une chaîne de caractères en une liste en utilisant le caractère séparateur passé en paramètre :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> ch1 <span class="token operator">=</span> <span class="token string">"une phrase d'exemple"</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> ch1<span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token string">'e'</span><span class="token punctuation">)</span>
+<span class="token punctuation">[</span><span class="token string">'un'</span><span class="token punctuation">,</span> <span class="token string">' phras'</span><span class="token punctuation">,</span> <span class="token string">" d'"</span><span class="token punctuation">,</span> <span class="token string">'x'</span><span class="token punctuation">,</span> <span class="token string">'mpl'</span><span class="token punctuation">,</span> <span class="token string">''</span><span class="token punctuation">]</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> ch2 <span class="token operator">=</span> <span class="token string">"pou, caillou, genou, chou, hibou, joujou, bijou"</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> ch2<span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token string">','</span><span class="token punctuation">)</span>
+<span class="token punctuation">[</span><span class="token string">'pou'</span><span class="token punctuation">,</span> <span class="token string">' caillou'</span><span class="token punctuation">,</span> <span class="token string">' genou'</span><span class="token punctuation">,</span> <span class="token string">' chou'</span><span class="token punctuation">,</span> <span class="token string">' hibou'</span><span class="token punctuation">,</span> <span class="token string">' joujou'</span><span class="token punctuation">,</span> <span class="token string">' bijou'</span><span class="token punctuation">]</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> ch2<span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token string">', '</span><span class="token punctuation">)</span>  <span class="token comment"># observez bien la différence avec l'instruction prédécente</span>
+<span class="token punctuation">[</span><span class="token string">'pou'</span><span class="token punctuation">,</span> <span class="token string">'caillou'</span><span class="token punctuation">,</span> <span class="token string">'genou'</span><span class="token punctuation">,</span> <span class="token string">'chou'</span><span class="token punctuation">,</span> <span class="token string">'hibou'</span><span class="token punctuation">,</span> <span class="token string">'joujou'</span><span class="token punctuation">,</span> <span class="token string">'bijou'</span><span class="token punctuation">]</span>
+</code></pre>
+<p>Python</p>
+<p><strong>Question</strong> : Complétez le code ci-dessous qui permet de décoder notre message.</p>
+<p><em>L’idée est de convertir le message binaire en une liste de codes binaires puis de parcourir les différents codes binaires de cette liste pour les convertir en caractères et construire la chaîne de caractères qui décode ce message.</em></p>
+<pre class=" language-python"><code class="prism  language-python">msg <span class="token operator">=</span> <span class="token string">"1101100 1100101 1110011 100000 1001110 1010011 1001001 100000 1100011 100111 1100101 1110011 1110100 100000 1101100 1100101 1110011 100000 1101101 1100101 1101001 1101100 1101100 1100101 1110101 1110010 1110011"</span>
+liste_codes_ascii <span class="token operator">=</span> msg<span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span>
+msg_decode <span class="token operator">=</span> <span class="token string">""</span>
+<span class="token keyword">for</span> code <span class="token keyword">in</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">:</span>
+    caractere <span class="token operator">=</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    msg_decode <span class="token operator">=</span> msg_decode <span class="token operator">+</span> caractere
+<span class="token keyword">print</span><span class="token punctuation">(</span>msg_decode<span class="token punctuation">)</span>
+</code></pre>
+<p>Python</p>
+<h1 id="par-la-suite-dautres-encodages">Par la suite, d’autres encodages</h1>
+<p>La norme ASCII convient bien à la langue anglaise, mais lorsque d’autres personnes que des américains ou des anglais ont voulu s’échanger des données textuelles, certains caractères étaient manquants : é, è, à, ñ, Ø, Ö, β, 漢, …</p>
+<p>Les 7 bits de la table ASCII étaient insuffisants pour ajouter ces nouveaux caractères, il a donc été décidé de coder les caractères sur 8 bits pour arriver à … 256 caractères.</p>
+<p>C’est ainsi que de nouvelles tables, codant les caractères sur 8 bits, virent le jour.</p>
+<p>En 1986, la table <strong>ISO 8859-1</strong>, aussi appelée <strong>Latin-1</strong>, a vu le jour et était principalement utilisée en Europe car elle ajoutait aux caractères de la table ASCII les caractères de l’alphabet du “latin”.</p>
+<p>Mais il manquait encore des caractères et après de nombreuses modifications successives (la dernière en date rajoutant par exemple le symbole €), on a aboutit à la célèbre table <strong>ISO 8859-15</strong>, appelée aussi <strong>Latin-9</strong> :</p>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/iso-latin.png" alt="table ISO 8859-15 ou Latin-9"></p>
+<p><strong>Fig. 2 - Table ISO/CEI 8859-15.</strong><br>
+Source : article <a href="https://fr.wikipedia.org/wiki/ISO/CEI_8859-15">ISO/CEI 8859-15</a> sur Wikipédia.</p>
+<h3 id="utilisation-">Utilisation :</h3>
+<p>Les codes sont donnés en hexadécimal :</p>
+<ul>
+<li>le caractère € correspond au code hexadécimal A4 (intersection de la ligne <code>Ax</code> et de la colonne <code>x4</code>), donc au nombre décimal 164.</li>
+<li>le caractère A correspond au code hexadécimal 41, donc au nombre décimal 65.</li>
+</ul>
+<p>65… comme en ASCII ! Oui, la (seule) bonne idée aura été d’inclure les caractères ASCII avec leur même code, ce qui rendait cette nouvelle norme rétro-compatible.</p>
+<blockquote>
+<p><strong>Rétro-compatibilité avec l’ASCII</strong></p>
+<p>Si vous regardez les 128 premiers caractères de cette table, de <code>00</code> à <code>7F</code> en hexadécimal (soit de 0 à 127 en décimal), on retrouve exactement les caractères de la table ASCII. Cela permet à la table ISO 8859-15 d’être compatible avec la table ASCII et ainsi pouvoir décoder sans erreur des textes encodés préalablement avec la table ASCII.</p>
+</blockquote>
+<p><strong>Exemple :</strong></p>
+<p>Le fichier <code>test.txt</code> contient le texte <code>Ça marche très bien !</code> enregistré avec l’encodage Latin-9. Ce fichier est ensuite ouvert avec un éditeur hexadécimal, qui permet d’observer la valeur des octets qui composent le fichier. (Comme le fichier est un .txt, il ne contient que les données et rien d’autre.)</p>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/hexa_latin.png" alt="éditeur hexadécimal"></p>
+<p><strong>Fig. 3 - Ouverture d’un fichier avec un éditeur hexadécimal.</strong></p>
+<p>Parfait, mais comment font les Grecs pour écrire leur alphabet ? Pas de problème, il leur suffit d’utiliser… une autre table, appelée ISO-8859-7 :</p>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/isogrec.png" alt="table ISO 8859-7 des grecs"></p>
+<p><strong>Fig. 4 - Table ISO/CEI 8859-7.</strong><br>
+Source : article <a href="https://fr.wikipedia.org/wiki/ISO/CEI_8859-7">ISO/CEI 8859-7</a> sur Wikipédia.</p>
+<p>On retrouve les caractères universels hérités de l’ASCII, puis des caractères spécifiques à la langue grecque… oui mais les Thaïlandais alors ?</p>
+<p>Pas de problème, ils ont la ISO-8859-11 :</p>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/isothai.png" alt="table ISO 8859-11 des thaïlandais"></p>
+<p><strong>Fig. 5 - Table ISO/CEI 8859-11.</strong><br>
+Source : article <a href="https://fr.wikipedia.org/wiki/ISO/CEI_8859-11">ISO/CEI 8859-11</a> sur Wikipédia.</p>
+<p>Évidemment, quand tous ces gens veulent discuter entre eux, les problèmes d’encodage surviennent immédiatement : certains caractères sont remplacés par d’autres.</p>
+<h1 id="que-fait-un-logiciel-à-louverture-dun-fichier-texte-">Que fait un logiciel à l’ouverture d’un fichier texte ?</h1>
+<p>Il essaie de deviner l’encodage utilisé… Parfois cela marche, parfois non.</p>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/erreur_nav.png" alt="erreur d'encodage"></p>
+<p><strong>Fig. 6 - Problème d’affichage dans un navigateur.</strong></p>
+<blockquote>
+<p>L’exercice 5 permettra d’expliquer ce genre d’affichages étranges. Mais il faut d’abord aborder l’encodage UTF-8, le plus utilisé actuellement (et de loin).</p>
+</blockquote>
+<p>Normalement, pour un navigateur, une page web correctement codée doit contenir dans une balise <code>meta</code> le <code>charset</code> utilisé (<em>charset</em> signifie “jeu de caractères”), comme sur la ligne 4 ci-dessous :</p>
+<pre class=" language-html"><code class="prism  language-html"><span class="token doctype">&lt;!DOCTYPE html&gt;</span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>en<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">charset</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>UTF-8<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">http-equiv</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>X-UA-Compatible<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>IE=edge<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>viewport<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>width=device-width, initial-scale=1.0<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">&gt;</span></span>Document<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">&gt;</span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>html</span><span class="token punctuation">&gt;</span></span>
+</code></pre>
+<p>HTML</p>
+<p>Mais parfois, il n’y a pas d’autre choix pour le logiciel d’essayer de deviner l’encodage qui semble être utilisé.</p>
+<h3 id="exercice-3">Exercice 3</h3>
+<p>On a ouvert un fichier texte avec un éditeur hexadécimal comme le montre la capture d’écran ci-dessous.</p>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/exo2.png" alt="capture d'écran éditeur hexadécimal"></p>
+<p><strong>Question</strong> : Le mot représenté par les octets ci-dessous est-il encodé en ASCII ou en Latin-9 ? Quel est ce mot ? Expliquez.</p>
+<h1 id="enfin-une-normalisation-avec-larrivée-de-lutf">Enfin une normalisation avec l’arrivée de l’UTF</h1>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/meme.jpg" alt="meme utf-8"></p>
+<p>En <strong>1996</strong>, le <a href="https://home.unicode.org/">Consortium Unicode</a> décide de normaliser tout cela et de créer un système unique qui contiendra l’intégralité des caractères dont les êtres humains ont besoin pour communiquer entre eux.</p>
+<blockquote>
+<p><strong>Slogan du Consortiom Unicode</strong></p>
+<p><em>Unicode provides a unique number for every character,<br>
+no matter what the platform,<br>
+no matter what the program,<br>
+no matter what the language.</em></p>
+</blockquote>
+<h3 id="exercice-4">Exercice 4</h3>
+<p><strong>Question</strong> : Donnez la traduction de ce slogan.</p>
+<p>Le consortium crée l’Universal character set Transformation Format : l’UTF. Ou plutôt ils en créent… plusieurs  :</p>
+<ul>
+<li>l’UTF-8 : les caractères sont codés sur 1, 2, 3 ou 4 octets.</li>
+<li>l’UTF-16 : les caractères sont codés sur 2 ou 4 octets.</li>
+<li>l’UTF-32 : les caractères sont codés sur 4 octets.</li>
+</ul>
+<p><strong>Pourquoi est-ce encore si compliqué ?</strong></p>
+<p>En UTF-32, 32 bits sont disponibles, soit 232=4294967296 caractères différents encodables. C’est largement suffisant, mais c’est surtout très très lourd !<br>
+D’autres encodages plus légers, mais plus complexes, sont donc proposés, arrêtons-nous sur l’UTF-8 qui est de loin le plus utilisé.</p>
+<h2 id="utf-8">UTF-8</h2>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/utf-8.png" alt="capture d'écran éditeur hexadécimal"></p>
+<p><strong>Fig. 7 - Codage des caractères en UTF-8.</strong><br>
+Source : article <a href="https://fr.wikipedia.org/wiki/UTF-8">UTF-8</a> de Wikipedia.</p>
+<p>Le principe fondateur de l’UTF-8 est qu’il est <strong>adaptatif</strong> : les caracères les plus fréquents sont codés sur un octet, qui est la taille minimale (et qui donne le 8 de “UTF-8”). Les autres caractères peuvent être codés sur 2, 3 ou 4 octets au maximum.</p>
+<blockquote>
+<p><strong>Rétro-compatibilité avec l’ASCII</strong></p>
+<p>Les caractères de <code>0000</code> à <code>007F</code> en hexadécimal sont représentés sur 1 octet (codant 7 bits) et correspondent aux caractères de la table ASCII, ce qui assure la rétro-compatibilité comme évoquée plus haut. C’est la première ligne du tableau ci-dessus.</p>
+</blockquote>
+<h3 id="exemple-du-codage-en-utf-8-du-caractère-«-€-»">Exemple du codage en UTF-8 du caractère « € »</h3>
+<ul>
+<li>On peut utiliser le site <a href="https://symbl.cc/fr/">https://symbl.cc/fr/</a> pour trouver le nombre Unicode du caractère « € ».</li>
+<li>En tapant « € » dans la barre de recherche on trouve que son nombre Unicode est <code>U+20AC</code>.</li>
+<li>On repère dans le tableau sur combien d’octets se code le nombre <code>U+20AC</code> :</li>
+</ul>
+<p><img src="https://info-mounier.fr/premiere_nsi/types_base/data/utf-8_symbole_euro.png" alt="encodage utf-8 du symbole €"></p>
+<ul>
+<li><code>U+20AC</code> correspond à la troisième ligne car en hexadécimal 20AC est compris entre 0800 et FFFF : il faudra donc 3 octets pour coder le symbole « € » en UTF-8.</li>
+<li>Les 16 bits de son code binaire seront répartis sur les 3 octets aux emplacements en vert donnés au-dessus, en complétant ces 16 bits avec des zéros à gauche si nécessaire.</li>
+<li>On convertit alors la valeur hexédécimale 20AC en binaire :</li>
+</ul>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">int</span><span class="token punctuation">(</span><span class="token string">'20AC'</span><span class="token punctuation">,</span> <span class="token number">16</span><span class="token punctuation">)</span>  <span class="token comment"># conversion d'hexadécimal (base 16) en décimal (base 10)</span>
+<span class="token number">8364</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">bin</span><span class="token punctuation">(</span><span class="token number">8364</span><span class="token punctuation">)</span>  <span class="token comment"># conversion en binaire (base 2)</span>
+<span class="token string">'0b10000010101100'</span>
+</code></pre>
+<p>Python</p>
+<ul>
+<li>On trouve que 20AC se code <code>10000010101100</code> en binaire, soit sur 14 bits. Il faudra donc rajouter deux zéros à gauche pour arriver à 16 bits : <code>0010000010101100</code></li>
+<li>On encapsule ces 16 bits aux emplacements en vert (<code>0010</code>, puis <code>000010</code> et enfin <code>101100</code>) et on obtient alors :</li>
+</ul>
+<pre><code>11100010 10000010 10101100
+
+</code></pre>
+<ul>
+<li><strong>Conclusion</strong> : le symbole « € » se code <code>11100010 10000010 10101100</code> en UTF-8.</li>
+</ul>
+<h3 id="exercice-5--la-réponse-à-une-question-existentielle">Exercice 5 : La réponse à une question existentielle</h3>
+<p>La fonction <code>ord</code> de Python permet de connaître la valeur décimale en UTF-8 d’un caractère :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token builtin">ord</span><span class="token punctuation">(</span><span class="token string">"€"</span><span class="token punctuation">)</span>  <span class="token comment"># renvoie 8364 comme vu plus haut</span>
+<span class="token number">8364</span>
+</code></pre>
+<p>Python</p>
+<p><strong>Question 1</strong> : Utilisez les fonctions <code>ord</code> puis <code>bin</code> pour écrire en binaire le nombre associé au caractère <code>é</code> en UTF-8.</p>
+<p><strong>Question 2</strong> : En vous aidant de l’exemple de l’encodage du caractère « € » en UTF-8, déterminez l’encodage du caractère <code>é</code> en UTF-8. <em>Détaillez la démarche</em>.</p>
+<p><strong>Question 3</strong> : Convertissez les deux octets obtenus (grâce à <code>int</code>) puis en hexadécimal (grâce à <code>hex</code>).</p>
+<p><strong>Question 4</strong> : Si un logiciel considère <strong>à tort</strong> que les deux octets servant à encoder le <code>é</code> en UTF-8 servent à encoder deux caractères en ISO 8859-15, quels seront ces deux caractères ? <em>Expliquez</em>.</p>
+<p><strong>Question 5 (bilan)</strong> : Expliquez en quelques lignes, pourquoi certains caractères s’affichent parfois de façon étrange lorsque que l’on ouvre certains documents comme on le voit dans la capture d’écran du paragraphe “Que fait un logiciel à l’ouverture d’un fichier texte ?”.</p>
+<h2 id="lutf-8-lemporte-aujourdhui-très-largement">L’UTF-8 l’emporte aujourd’hui très largement</h2>
+<p>Désormais, la majorité des sites Web utilisent maintenant l’UTF-8, tout comme les systèmes d’exploitation récents.</p>
+<p><strong>De 2001 à 2010</strong> :</p>
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/UnicodeGrow2b.png" alt="utf-8 sur le Web de 2000 à 2010"></p>
+<p><strong>Fig. 8 - Évolution de l’utilisation de l’UTF-8 sur le Web entre 2001 et 2010.</strong><br>
+Crédit : <a href="https://commons.wikimedia.org/wiki/File:UnicodeGrow2b.png">Krauss</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons</p>
+<p><strong>De 2012 à 2022</strong> :</p>
+<p><img src="https://w3techs.com/diagram/history_overview/character_encoding/ms/y" alt="évolution des encodages utilisés sur le Web (2010-2018)"></p>
+<p><strong>Fig. 9 - Évolution de l’utilisation de l’UTF-8 sur le Web entre 2012 et 2022.</strong><br>
+Source : <a href="https://w3techs.com/technologies/history_overview/character_encoding/ms/y">https://w3techs.com/technologies/history_overview/character_encoding/ms/y</a>.</p>
+<h1 id="encodage-avec-python">Encodage avec Python</h1>
+<p>Grâce à la fonction <code>open</code> on peut définir l’encodage utilisé pour <em>lire</em> ou <em>écrire</em> dans un fichier avec Python.</p>
+<p>Le fichier texte <code>mon_fichier_utf8.txt</code> encodé en UTF-8 contient la phrase :</p>
+<pre><code>Ce pull est très cher, il coûte 100 €.
+</code></pre>
+<p>On va l’ouvrir pour en lire le contenu avec Python.</p>
+<p>Si on l’ouvre en définissant le bon encodage, grâce au paramètre <code>encoding</code>, il n’y a aucun problème.</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f <span class="token operator">=</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">'fichier_utf8.txt'</span><span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">,</span> encoding<span class="token operator">=</span><span class="token string">'utf-8'</span><span class="token punctuation">)</span>  <span class="token comment"># 'r' pour read (lecture)</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> contenu <span class="token operator">=</span> f<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># lecture</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f<span class="token punctuation">.</span>close<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># fermeture du flux de lecture</span>
+</code></pre>
+<p>Python</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token keyword">print</span><span class="token punctuation">(</span>contenu<span class="token punctuation">)</span>
+Ce pull est très cher<span class="token punctuation">,</span> il coûte <span class="token number">100</span> €<span class="token punctuation">.</span>
+</code></pre>
+<p>Python</p>
+<p>En revanche, si on le lit avec le mauvais encodage, par exemple Latin-9, on obtient les problèmes évoqués plus haut :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f <span class="token operator">=</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">'fichier_utf8.txt'</span><span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">,</span> encoding<span class="token operator">=</span><span class="token string">'latin9'</span><span class="token punctuation">)</span>  <span class="token comment"># MAUVAIS ENCODAGE</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> contenu <span class="token operator">=</span> f<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># lecture</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f<span class="token punctuation">.</span>close<span class="token punctuation">(</span><span class="token punctuation">)</span>  <span class="token comment"># fermeture du flux de lecture</span>
+</code></pre>
+<p>Python</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token keyword">print</span><span class="token punctuation">(</span>contenu<span class="token punctuation">)</span>
+Ce pull est trÃšs cher<span class="token punctuation">,</span> il coÃ»te <span class="token number">100</span> â‚¬
+</code></pre>
+<p>Python</p>
+<p>Lorsqu’on veut écrire dans un fichier, on peut aussi définir l’encodage que l’on utilisera (toujours grâce au paramètre <code>encoding</code>). Par exemple, ici on ouvre un fichier <code>fichier_latin9.txt</code> (le fichier est créé car n’existe pas) en mode écriture en utilisant la table Latin-9 :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f2 <span class="token operator">=</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">'fichier_latin9.txt'</span><span class="token punctuation">,</span> <span class="token string">'w'</span><span class="token punctuation">,</span> encoding<span class="token operator">=</span><span class="token string">'latin9'</span><span class="token punctuation">)</span>  <span class="token comment"># 'w' pour write (écriture)</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f2<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">"Représentation d'un texte en machine"</span><span class="token punctuation">)</span>  <span class="token comment"># écriture</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f2<span class="token punctuation">.</span>close<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre>
+<p>Python</p>
+<p>Si on lit ce fichier nouvellement créé en définissant le bon encodage (celui utilisé pour l’écriture), tout se passe bien :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f2 <span class="token operator">=</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">'fichier_latin9.txt'</span><span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">,</span> encoding<span class="token operator">=</span><span class="token string">'latin9'</span><span class="token punctuation">)</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> contenu <span class="token operator">=</span> f2<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f2<span class="token punctuation">.</span>close<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre>
+<p>Python</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token keyword">print</span><span class="token punctuation">(</span>contenu<span class="token punctuation">)</span>
+Représentation d'un texte en machine
+</code></pre>
+<p>Python</p>
+<p>Mais si on le lit en définissant l’encodage UTF-8, il y a un problème :</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f2 <span class="token operator">=</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">'fichier_latin9.txt'</span><span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">,</span> encoding<span class="token operator">=</span><span class="token string">'utf-8'</span><span class="token punctuation">)</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> contenu <span class="token operator">=</span> f2<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> f2<span class="token punctuation">.</span>close<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre>
+<p>Python</p>
+<pre class=" language-python"><code class="prism  language-python"><span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token keyword">print</span><span class="token punctuation">(</span>contenu<span class="token punctuation">)</span>  <span class="token comment"># c'est le 'é' qui pose problème au décodage</span>
+<span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span>
+UnicodeDecodeError                        Traceback <span class="token punctuation">(</span>most recent call last<span class="token punctuation">)</span>
+<span class="token operator">&lt;</span>ipython<span class="token operator">-</span><span class="token builtin">input</span><span class="token operator">-</span><span class="token number">11</span><span class="token operator">-</span><span class="token number">138de5bdad86</span><span class="token operator">&gt;</span> <span class="token keyword">in</span> <span class="token operator">&lt;</span>module<span class="token operator">&gt;</span>
+      <span class="token number">1</span> f2 <span class="token operator">=</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">'fichier_latin9.txt'</span><span class="token punctuation">,</span> <span class="token string">'r'</span><span class="token punctuation">,</span> encoding<span class="token operator">=</span><span class="token string">'utf-8'</span><span class="token punctuation">)</span>
+<span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token number">2</span> contenu <span class="token operator">=</span> f2<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>
+      <span class="token number">3</span> <span class="token keyword">print</span><span class="token punctuation">(</span>contenu<span class="token punctuation">)</span>
+      <span class="token number">4</span> f2<span class="token punctuation">.</span>close<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+D<span class="token punctuation">:</span>\Anaconda\lib\codecs<span class="token punctuation">.</span>py <span class="token keyword">in</span> decode<span class="token punctuation">(</span>self<span class="token punctuation">,</span> <span class="token builtin">input</span><span class="token punctuation">,</span> final<span class="token punctuation">)</span>
+    <span class="token number">320</span>         <span class="token comment"># decode input (taking the buffer into account)</span>
+    <span class="token number">321</span>         data <span class="token operator">=</span> self<span class="token punctuation">.</span><span class="token builtin">buffer</span> <span class="token operator">+</span> <span class="token builtin">input</span>
+<span class="token operator">-</span><span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token number">322</span>         <span class="token punctuation">(</span>result<span class="token punctuation">,</span> consumed<span class="token punctuation">)</span> <span class="token operator">=</span> self<span class="token punctuation">.</span>_buffer_decode<span class="token punctuation">(</span>data<span class="token punctuation">,</span> self<span class="token punctuation">.</span>errors<span class="token punctuation">,</span> final<span class="token punctuation">)</span>
+    <span class="token number">323</span>         <span class="token comment"># keep undecoded input until the next call</span>
+    <span class="token number">324</span>         self<span class="token punctuation">.</span><span class="token builtin">buffer</span> <span class="token operator">=</span> data<span class="token punctuation">[</span>consumed<span class="token punctuation">:</span><span class="token punctuation">]</span>
+
+UnicodeDecodeError<span class="token punctuation">:</span> <span class="token string">'utf-8'</span> codec can't decode byte <span class="token number">0xe9</span> <span class="token keyword">in</span> position <span class="token number">4</span><span class="token punctuation">:</span> invalid continuation byte
+</code></pre>
+<p>Python</p>
+<h3 id="exercice-6-bonus">Exercice 6 (Bonus)</h3>
+<p>En vous aidant de ce qui vient d’être dit, écrivez un programme Python qui permet de convertir le fichier <code>fichier_latin9.txt</code> (encodé en Latin-9) créé juste au-dessus en un fichier <code>fichier_converti.txt</code> encodé en UTF-8.</p>
+<h1 id="bilan">Bilan</h1>
+<ul>
+<li>De nombreux systèmes ont existé au cours du temps pour représenter les caractères : le premier qui a tenté d’uniformiser l’encodage des caracères était la norme <strong>ASCII</strong>.</li>
+<li>Cette norme ne permettait de coder que 127 caractères, ce qui s’est vite révélé très insuffisant pour d’autres langues que l’anglais.</li>
+<li>D’autres normes ont ensuite vu le jour, chacune s’appuyant sur une <strong>table de caractères</strong> qui donnait la correspondance entre caractère et représentation binaire (ou hexadécimale). Chacune d’elle était <em>rétro-compatible</em> avec l’ASCII de manière à pouvoir décoder des textes préalablement encodés en ASCII.</li>
+<li>Finalement, c’est la norme <strong>Unicode</strong>, avec son encodage <strong>UTF-8</strong> créé en 1996, qui est venu réunir tous les caractères dans une immense table (il y a encore beaucoup de places pour de nouveaux caractères, cela a permi d’y intégrer les émojis par exemple).</li>
+<li>L’UTF-8 a la particularité de coder les caractères sur un nombre d’octets variant de 1 à 4 : les plus courants sont codés sur 1 octet, les moins courants sur davantage. C’est désormais l’encodage à utiliser pour pouvoir permettre les échanges au niveau mondial dans toutes les langues sans problèmes.</li>
+<li>Comme plusieurs encodages ont co-existé pendant longtemps, même si cela devient plus rare désormais, il n’est pas impossible que certains logiciels détectent mal l’encodage utilisé pour décoder un (ancien) document : c’est ce qui conduit encore à des affichages absurdes sur nos écrans !</li>
+</ul>
+
+    </div>
+  </div>
+</body>
+
+</html>
