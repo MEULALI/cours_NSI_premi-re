@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>exercicesalgebreb</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__left">
+    <div class="stackedit__toc">
+      
+<ul>
+<li><a href="#activité--opérateurs-et-expressions-booléennes">Activité : Opérateurs et expressions booléennes</a>
+<ul>
+<li><a href="#opérateurs-booléens">Opérateurs booléens</a></li>
+<li><a href="#expressions-booléennes">Expressions booléennes</a></li>
+</ul>
+</li>
+</ul>
+
+    </div>
+  </div>
+  <div class="stackedit__right">
+    <div class="stackedit__html">
+      <h1 id="activité--opérateurs-et-expressions-booléennes">Activité : Opérateurs et expressions booléennes</h1>
+<h2 id="opérateurs-booléens">Opérateurs booléens</h2>
+<p>En mathématiques, Fanny étudie la fonction suivante à deux variables, définie par <span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>→</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mrow><mi>x</mi><mo>×</mo><mi>y</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f : (x, y) \rightarrow \dfrac{1}{x \times y}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.88888em; vertical-align: -0.19444em;"></span><span class="mord mathnormal" style="margin-right: 0.10764em;">f</span><span class="mspace" style="margin-right: 0.277778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right: 0.277778em;"></span></span><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.166667em;"></span><span class="mord mathnormal" style="margin-right: 0.03588em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right: 0.277778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right: 0.277778em;"></span></span><span class="base"><span class="strut" style="height: 2.20188em; vertical-align: -0.88044em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.32144em;"><span class="" style="top: -2.314em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right: 0.222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right: 0.222222em;"></span><span class="mord mathnormal" style="margin-right: 0.03588em;">y</span></span></span><span class="" style="top: -3.23em;"><span class="pstrut" style="height: 3em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.677em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.88044em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>.<br>
+Elle souhaite écrire une fonction Python qui renvoie l’image par la fonction <span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.88888em; vertical-align: -0.19444em;"></span><span class="mord mathnormal" style="margin-right: 0.10764em;">f</span></span></span></span></span>.</p>
+<hr>
+<h3 id="pour-quelles-valeurs-de-x-et-de-y-la-fonction-nest-elle-pas-définie-">1. Pour quelles valeurs de <span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.43056em; vertical-align: 0em;"></span><span class="mord mathnormal">x</span></span></span></span></span> et de <span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.625em; vertical-align: -0.19444em;"></span><span class="mord mathnormal" style="margin-right: 0.03588em;">y</span></span></span></span></span> la fonction n’est-elle pas définie ?</h3>
+<p><span class="katex--display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>........................................................................................................................................</mtext></mrow><annotation encoding="application/x-tex">\text{........................................................................................................................................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">........................................................................................................................................</span></span></span></span></span></span></span></p>
+<hr>
+<h3 id="éditeur-python-et-fonctions-détude">2. Éditeur Python et fonctions d’étude</h3>
+<p>On rappelle que <code>==</code> traduit une égalité au sens mathématique, tandis que <code>!=</code> traduit une différence.</p>
+<h4 id="code-de-fonction1">Code de <code>fonction1</code></h4>
+<pre class=" language-python"><code class="prism  language-python"><span class="token keyword">def</span> <span class="token function">fonction1</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> x <span class="token operator">!=</span> <span class="token number">0</span> <span class="token operator">and</span> y <span class="token operator">!=</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token number">1</span> <span class="token operator">/</span> <span class="token punctuation">(</span>x <span class="token operator">*</span> y<span class="token punctuation">)</span>
+    <span class="token keyword">else</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token boolean">None</span>
+</code></pre>
+<h4 id="code-de-fonction2">Code de <code>fonction2</code></h4>
+<pre class=" language-python"><code class="prism  language-python"><span class="token keyword">def</span> <span class="token function">fonction2</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> x <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">or</span> y <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token boolean">None</span>
+    <span class="token keyword">else</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token number">1</span> <span class="token operator">/</span> <span class="token punctuation">(</span>x <span class="token operator">*</span> y<span class="token punctuation">)</span>
+</code></pre>
+<hr>
+<h3 id="tester-les-deux-fonctions-python-ci-contre-afin-de-déterminer-pour-quels-couples-x-y-elles-renvoient-none.">3. Tester les deux fonctions Python ci-contre afin de déterminer pour quel(s) couple(s) <span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x, y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.166667em;"></span><span class="mord mathnormal" style="margin-right: 0.03588em;">y</span><span class="mclose">)</span></span></span></span></span> elles renvoient <code>None</code>.</h3>
+<p><span class="katex--display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>........................................................................................................................................</mtext></mrow><annotation encoding="application/x-tex">\text{........................................................................................................................................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">........................................................................................................................................</span></span></span></span></span></span></span><br>
+<span class="katex--display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>........................................................................................................................................</mtext></mrow><annotation encoding="application/x-tex">\text{........................................................................................................................................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">........................................................................................................................................</span></span></span></span></span></span></span></p>
+<hr>
+<h3 id="quelle-fonction-fanny-doit-elle-utiliser-">4. Quelle fonction Fanny doit-elle utiliser ?</h3>
+<p><span class="katex--display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>........................................................................................................................................</mtext></mrow><annotation encoding="application/x-tex">\text{........................................................................................................................................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">........................................................................................................................................</span></span></span></span></span></span></span></p>
+<hr>
+<h2 id="expressions-booléennes">Expressions booléennes</h2>
+<p>Les deux expressions <code>x == 0 or y == 0</code> et <code>x != 0 and y != 0</code> sont deux expressions dites <strong>booléennes</strong>.<br>
+Elles ne peuvent prendre que deux valeurs : <code>True</code> ou <code>False</code>.</p>
+<p>Pour réaliser une instruction conditionnelle, on utilise le mot-clé <code>if</code> suivi d’une expression booléenne appelée ici <code>condition</code> :</p>
+<ul>
+<li>Si l’expression est évaluée à <code>True</code>, c’est le premier bloc d’instructions qui est exécuté ;</li>
+<li>Si l’expression est évaluée à <code>False</code>, c’est le bloc d’instructions qui suit le mot-clé <code>else</code> qui est exécuté.</li>
+</ul>
+<pre class=" language-python"><code class="prism  language-python"><span class="token keyword">if</span> condition<span class="token punctuation">:</span>
+    bloc_instructions_1
+<span class="token keyword">else</span><span class="token punctuation">:</span>
+    bloc_instructions_2
+</code></pre>
+<blockquote>
+<p><strong>Remarque :</strong> Ce deuxième bloc d’instructions (<code>else</code>) n’est pas obligatoire.</p>
+</blockquote>
+<h3 id="évaluation-des-expressions-">Évaluation des expressions :</h3>
+<ul>
+<li><code>True and False</code> s’évalue en <code>False</code> ;</li>
+<li><code>True or False</code> s’évalue en <code>True</code> ;</li>
+<li><code>not True</code> s’évalue en <code>False</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Priorité dans les expressions booléennes :</strong><br>
+Les parenthèses, comme en mathématiques, indiquent des priorités de calcul.</p>
+</blockquote>
+<hr>
+<h3 id="déterminer-la-valeur-de-lexpression-booléenne--false-and-true-or-false">5. Déterminer la valeur de l’expression booléenne : <code>False and (True or False)</code></h3>
+<p><span class="katex--display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>........................................................................................................................................</mtext></mrow><annotation encoding="application/x-tex">\text{........................................................................................................................................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">........................................................................................................................................</span></span></span></span></span></span></span></p>
+<hr>
+<h3 id="tables-de-vérité-des-opérateurs-élémentaires-and-et-or">6. Tables de vérité des opérateurs élémentaires <code>and</code> et <code>or</code></h3>
+<p>Notons <span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.43056em; vertical-align: 0em;"></span><span class="mord mathnormal">a</span></span></span></span></span> et <span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.69444em; vertical-align: 0em;"></span><span class="mord mathnormal">b</span></span></span></span></span> deux variables booléennes. Remplir les tables de vérité suivantes :</p>
+<h4 id="table-de-vérité-de-lopérateur-and">Table de vérité de l’opérateur <code>and</code></h4>
+
+<table>
+<thead>
+<tr>
+<th align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.43056em; vertical-align: 0em;"></span><span class="mord mathnormal">a</span></span></span></span></span></th>
+<th align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.69444em; vertical-align: 0em;"></span><span class="mord mathnormal">b</span></span></span></span></span></th>
+<th align="center"><code>a and b</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code>False</code></td>
+<td align="center"><code>False</code></td>
+<td align="center"><code>False</code></td>
+</tr>
+<tr>
+<td align="center"><code>False</code></td>
+<td align="center"><code>True</code></td>
+<td align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>..................</mtext></mrow><annotation encoding="application/x-tex">\text{..................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">..................</span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td align="center"><code>True</code></td>
+<td align="center"><code>False</code></td>
+<td align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>..................</mtext></mrow><annotation encoding="application/x-tex">\text{..................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">..................</span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td align="center"><code>True</code></td>
+<td align="center"><code>True</code></td>
+<td align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>..................</mtext></mrow><annotation encoding="application/x-tex">\text{..................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">..................</span></span></span></span></span></span></td>
+</tr>
+</tbody>
+</table><h4 id="table-de-vérité-de-lopérateur-or">Table de vérité de l’opérateur <code>or</code></h4>
+
+<table>
+<thead>
+<tr>
+<th align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.43056em; vertical-align: 0em;"></span><span class="mord mathnormal">a</span></span></span></span></span></th>
+<th align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.69444em; vertical-align: 0em;"></span><span class="mord mathnormal">b</span></span></span></span></span></th>
+<th align="center"><code>a or b</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code>False</code></td>
+<td align="center"><code>False</code></td>
+<td align="center"><code>False</code></td>
+</tr>
+<tr>
+<td align="center"><code>False</code></td>
+<td align="center"><code>True</code></td>
+<td align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>..................</mtext></mrow><annotation encoding="application/x-tex">\text{..................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">..................</span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td align="center"><code>True</code></td>
+<td align="center"><code>False</code></td>
+<td align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>..................</mtext></mrow><annotation encoding="application/x-tex">\text{..................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">..................</span></span></span></span></span></span></td>
+</tr>
+<tr>
+<td align="center"><code>True</code></td>
+<td align="center"><code>True</code></td>
+<td align="center"><span class="katex--inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>..................</mtext></mrow><annotation encoding="application/x-tex">\text{..................}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.10556em; vertical-align: 0em;"></span><span class="mord text"><span class="mord">..................</span></span></span></span></span></span></td>
+</tr>
+</tbody>
+</table>
+    </div>
+  </div>
+</body>
+
+</html>
